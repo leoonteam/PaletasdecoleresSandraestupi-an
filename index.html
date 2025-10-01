@@ -188,3 +188,329 @@
     </script>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Usuario Dinámico</title>
+    <!-- Carga de Tailwind CSS para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter (opcional, pero recomendado) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Estilo para usar la fuente Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilos personalizados para ocultar la barra de desplazamiento en el carrusel de historias */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        /* Garantiza que los iconos SVG inyectados se escalen correctamente */
+        .highlight-icon svg {
+            width: 28px;
+            height: 28px;
+            /* La sombra se maneja dinámicamente en JS usando SVG filter */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-800 transition-colors duration-500">
+
+    <!-- Contenedor principal donde se inyectará el perfil -->
+    <div id="app" class="min-h-screen flex items-start justify-center p-4">
+        <!-- El contenido se genera aquí mediante JavaScript -->
+        <div class="text-center mt-16 text-gray-500">Cargando perfil...</div>
+    </div>
+
+    <script>
+        // --- DATA Y LÓGICA DE LA APLICACIÓN ---
+
+        // Código SVG de los iconos de Lucide (tamaño 28px)
+        const SVG_ICONS = {
+            // Team (Users)
+            Users: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+            // Servicios (Briefcase)
+            Briefcase: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase"><rect width="20" height="14" x="2" y="6" rx="2"/><path d="M6 10h12"/><path d="M9 20V10M15 20V10"/></svg>`,
+            // Testimonios (MessageSquare)
+            MessageSquare: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+            // Tips (Zap)
+            Zap: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`
+        };
+
+        // Definición de las 5 paletas de color
+        const PALETTES = [
+            {
+                name: "Natural & Fresca",
+                theme: "confianza y naturaleza",
+                primary: '#3BA55C', // Verde hoja
+                secondary: '#4ABDAC', // Azul agua
+                text: '#014D40', // Verde oscuro
+                icon: '🌿', // Emoji para el botón de paleta
+                colors: [
+                    { id: 1, name: "Verde Hoja", hex: "#3BA55C" },
+                    { id: 2, name: "Verde Menta", hex: "#A3D9A5" },
+                    { id: 3, name: "Azul Agua", hex: "#4ABDAC" },
+                ]
+            },
+            {
+                name: "Agua & Pureza",
+                theme: "limpieza y calma",
+                primary: '#083D77', // Azul profundo
+                secondary: '#5BC0EB', // Azul claro
+                text: '#083D77',
+                icon: '💧',
+                colors: [
+                    { id: 1, name: "Azul Claro", hex: "#5BC0EB" },
+                    { id: 2, name: "Azul Profundo", hex: "#083D77" },
+                    { id: 3, name: "Verde Agua", hex: "#4FB286" },
+                ]
+            },
+            {
+                name: "Bienestar & Armonía",
+                theme: "cercanía y cuidado",
+                primary: '#7A5C58', // Marrón tierra
+                secondary: '#F6BDC0', // Rosa suave
+                text: '#7A5C58',
+                icon: '❤️',
+                colors: [
+                    { id: 1, name: "Rosa Suave", hex: "#F6BDC0" },
+                    { id: 2, name: "Verde Salvia", hex: "#9DB5B2" },
+                    { id: 3, name: "Arena Clara", hex: "#F4E1D2" },
+                ]
+            },
+            {
+                name: "Energía & Vitalidad",
+                theme: "optimismo y motivación",
+                primary: '#FF914D', // Naranja vital
+                secondary: '#00A676', // Verde brillante
+                text: '#FF914D',
+                icon: '☀️',
+                colors: [
+                    { id: 1, name: "Amarillo Sol", hex: "#FFD23F" },
+                    { id: 2, name: "Naranja Vital", hex: "#FF914D" },
+                    { id: 3, name: "Azul Cielo", hex: "#3C91E6" },
+                ]
+            },
+            {
+                name: "Minimalista & Elegante",
+                theme: "profesionalidad y exclusividad",
+                primary: '#014D40', // Verde Oscuro
+                secondary: '#6B8E23', // Verde Oliva
+                text: '#014D40',
+                icon: '⭐',
+                colors: [
+                    { id: 1, name: "Verde Oscuro", hex: "#014D40" },
+                    { id: 2, name: "Verde Oliva", hex: "#6B8E23" },
+                    { id: 3, name: "Gris Piedra", hex: "#A9A9A9" },
+                ]
+            }
+        ];
+
+        // Datos ficticios para las historias destacadas (usando la clave de SVG)
+        const HIGHLIGHT_STORIES = [
+            { title: "Team", iconKey: 'Users' },         
+            { title: "Servicios", iconKey: 'Briefcase' }, 
+            { title: "Testimonios", iconKey: 'MessageSquare' }, 
+            { title: "Tips", iconKey: 'Zap' },           
+        ];
+
+        // Estado de la aplicación
+        let paletteIndex = 0;
+        const appContainer = document.getElementById('app');
+
+        // Función de utilidad para determinar si un color hexadecimal es oscuro
+        function isDark(hex) {
+            const cleanHex = hex.replace('#', '');
+            if (cleanHex.length !== 6) return false;
+            const r = parseInt(cleanHex.substring(0, 2), 16);
+            const g = parseInt(cleanHex.substring(2, 4), 16);
+            const b = parseInt(cleanHex.substring(4, 6), 16);
+            const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+            return luminance < 0.55; 
+        }
+
+        // --- FUNCIONES DE RENDERIZADO Y LÓGICA DE UI ---
+
+        // Renderiza el componente de la Historia Destacada
+        function renderHighlightCircle(story, index, currentPalette) {
+            const colorData = currentPalette.colors[index % currentPalette.colors.length];
+            
+            // 1. Determinar el color del icono
+            const highlightColors = HIGHLIGHT_STORIES.map((_, idx) => 
+                currentPalette.colors[idx % currentPalette.colors.length]
+            );
+            const shouldBeWhite = highlightColors.some(color => isDark(color.hex));
+            const iconColor = shouldBeWhite ? '#FFFFFF' : currentPalette.text;
+
+            // 2. Obtener y preparar el SVG
+            let svgContent = SVG_ICONS[story.iconKey];
+            
+            // Reemplazar 'currentColor' con el color dinámico
+            svgContent = svgContent.replace('currentColor', iconColor);
+
+            // 3. Aplicar filtro de sombra si el icono es blanco (para fondos claros)
+            const shadowStyle = iconColor === '#FFFFFF' ? 'filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.3));' : '';
+            
+            // Inyectar el estilo de sombra en la etiqueta SVG
+            svgContent = svgContent.replace('<svg', `<svg style="${shadowStyle}"`);
+            
+            return `
+                <div class="flex flex-col items-center w-20 sm:w-24 flex-shrink-0">
+                    <!-- Contenedor del anillo de historia destacada -->
+                    <div 
+                        class="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center p-0.5 transition-all duration-500 ease-in-out border-2 sm:border-3 shadow-md"
+                        style="border-color: ${currentPalette.primary};" 
+                    >
+                        <!-- El contenido interior (el fondo de color y el icono) -->
+                        <div 
+                            class="w-full h-full rounded-full flex items-center justify-center transition-all duration-500 highlight-icon"
+                            style="background-color: ${colorData.hex};"
+                        >
+                            ${svgContent}
+                        </div>
+                    </div>
+                    <!-- Título -->
+                    <p class="mt-1 text-xs sm:text-sm font-medium whitespace-nowrap overflow-hidden text-ellipsis" style="color: ${currentPalette.text};">
+                        ${story.title}
+                    </p>
+                </div>
+            `;
+        }
+
+        // Función principal para renderizar toda la aplicación
+        function renderApp() {
+            const currentPalette = PALETTES[paletteIndex];
+
+            // Generar el HTML para las historias destacadas
+            const highlightsHTML = HIGHLIGHT_STORIES.map((story, index) => 
+                renderHighlightCircle(story, index, currentPalette)
+            ).join('');
+
+            // Generar el HTML para el grid de publicaciones
+            let postsHTML = '';
+            for (let i = 1; i <= 6; i++) {
+                postsHTML += `
+                    <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden shadow-sm transition duration-300 hover:opacity-80">
+                        <img 
+                            src="https://placehold.co/300x300/${currentPalette.primary.substring(1)}/ffffff?text=Post+${i}" 
+                            alt="Publicación ${i}" 
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null; this.src='https://placehold.co/300x300/CCCCCC/000000?text=Post';" 
+                        />
+                    </div>
+                `;
+            }
+
+
+            // Renderizar la estructura principal
+            appContainer.innerHTML = `
+                <div 
+                    class="w-full max-w-xl bg-white rounded-2xl shadow-2xl p-6 sm:p-8 border border-gray-200 transform transition-all duration-500 mt-8 sm:mt-12"
+                    style="color: ${currentPalette.text};"
+                >
+                    
+                    <!-- --- SECCIÓN SUPERIOR DEL PERFIL (Estática) --- -->
+                    <header class="flex flex-col items-center border-b pb-6 mb-6" style="border-color: ${currentPalette.text}30;">
+                        
+                        <!-- LOGO: Borde Dinámico -->
+                        <div 
+                            class="w-24 h-24 sm:w-32 sm:h-32 rounded-full flex items-center justify-center p-0.5 border-4 shadow-lg transition-all duration-500"
+                            style="border-color: ${currentPalette.primary};"
+                        >
+                            <!-- Contenido interior (Foto de perfil) -->
+                            <div class="w-full h-full rounded-full bg-gray-200 border-2 border-white overflow-hidden flex items-center justify-center">
+                                <img 
+                                    src="https://placehold.co/128x128/9CA3AF/FFFFFF?text=Logo" 
+                                    alt="Foto de Perfil" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/128x128/9CA3AF/FFFFFF?text=Logo';" 
+                                />
+                            </div>
+                        </div>
+                        
+                        <h1 class="text-2xl sm:text-3xl font-bold mt-3" style="color: ${currentPalette.primary};">@BienestarDigital</h1>
+                        <p class="text-sm sm:text-base text-gray-500">Comunidad de vida saludable | CEO: Jane Doe</p>
+                        <div class="mt-3 flex space-x-4">
+                            <span class="text-center">
+                                <span class="block font-bold text-lg">1.2K</span>
+                                <span class="block text-xs text-gray-500">Publicaciones</span>
+                            </span>
+                            <span class="text-center">
+                                <span class="block font-bold text-lg">56.8K</span>
+                                <span class="block text-xs text-gray-500">Seguidores</span>
+                            </span>
+                            <span class="text-center">
+                                <span class="block font-bold text-lg">450</span>
+                                <span class="block text-xs text-gray-500">Siguiendo</span>
+                            </span>
+                        </div>
+                    </header>
+
+                    <!-- --- SECCIÓN DE PALETA ACTIVA Y BOTÓN (Interactiva) --- -->
+                    <div class="mb-8 p-4 rounded-xl border-2 shadow-inner transition-all duration-500" style="border-color: ${currentPalette.secondary}; background-color: ${currentPalette.secondary}20;">
+                        <div class="flex items-center justify-between flex-wrap gap-3">
+                            <div>
+                                <p class="text-sm font-semibold uppercase" style="color: ${currentPalette.primary};">
+                                    Paleta Activa:
+                                </p>
+                                <h2 class="text-xl font-extrabold" style="color: ${currentPalette.text};">
+                                    ${currentPalette.name}
+                                </h2>
+                                <p class="text-xs text-gray-600 mt-1">
+                                    Emoción: <span class="font-semibold">${currentPalette.theme}</span>
+                                </p>
+                            </div>
+                            <button
+                                id="nextPaletteButton"
+                                class="flex items-center space-x-2 px-4 py-2 bg-gray-800 text-white rounded-full font-semibold text-sm shadow-lg hover:bg-gray-700 transition duration-300 transform hover:scale-[1.05] focus:outline-none focus:ring-4 focus:ring-gray-300"
+                            >
+                                <span class="animate-pulse">${currentPalette.icon}</span>
+                                <span>Siguiente Paleta</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- --- SECCIÓN DE HISTORIAS DESTACADAS (Dinámica) --- -->
+                    <section class="mb-8">
+                        <h3 class="text-lg font-bold mb-4" style="color: ${currentPalette.text};">
+                            ✨ Historias Destacadas
+                        </h3>
+                        <div class="flex space-x-4 overflow-x-auto pb-2 scrollbar-hide justify-between sm:justify-start sm:space-x-6"> 
+                            ${highlightsHTML}
+                        </div>
+                    </section>
+                    
+                    <!-- --- GRID DE PUBLICACIONES (Dinámica) --- -->
+                    <section>
+                        <h3 class="text-lg font-bold mb-4" style="color: ${currentPalette.text};">
+                            📸 Publicaciones Recientes
+                        </h3>
+                        <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+                            ${postsHTML}
+                        </div>
+                    </section>
+                </div>
+            `;
+            
+            // Re-adjuntar el listener al botón después de inyectar el nuevo HTML
+            document.getElementById('nextPaletteButton').addEventListener('click', nextPalette);
+        }
+
+        // Lógica para cambiar a la siguiente paleta
+        function nextPalette() {
+            paletteIndex = (paletteIndex + 1) % PALETTES.length;
+            renderApp();
+        }
+
+        // Iniciar la aplicación al cargar la página
+        window.onload = renderApp;
+    </script>
+</body>
+</html>
+
