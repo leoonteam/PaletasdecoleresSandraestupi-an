@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paletas de Colores Inspiracionales</title>
+    <!-- Carga de Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de Tailwind para usar la fuente Inter -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fuente Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+    </style>
+</head>
+<body class="bg-gray-100 font-sans p-4 sm:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <!-- Encabezado Principal -->
+        <header class="text-center mb-10 sm:mb-16">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-3">Paletas de Color Esenciales</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Cinco combinaciones que transmiten emociones específicas para el bienestar, la energía y la elegancia.</p>
+        </header>
+
+        <!-- Contenedor de Paletas (Grid Responsive) -->
+        <main id="palette-grid" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <!-- Las tarjetas de paleta se insertarán aquí por JavaScript -->
+        </main>
+        
+        <!-- Pie de página con explicación de la emoción -->
+        <footer class="mt-16 text-center text-gray-500 text-sm">
+            <p class="font-semibold text-gray-700 mb-2">Nota:</p>
+            <p class="max-w-4xl mx-auto">Cada paleta ha sido diseñada para evocar un estado emocional distintivo y es ideal para diferentes enfoques de marca, desde el bienestar integral hasta la profesionalidad exclusiva.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Definición de las 5 paletas de color con sus nombres, códigos y emociones
+        const palettes = [
+            {
+                title: "🌱 1. Paleta Natural & Fresca",
+                description: "Transmite pureza, naturaleza y frescura. Ideal para bienestar integral.",
+                emotion: "Confianza y Naturaleza",
+                colors: [
+                    { name: "Verde Hoja", hex: "#3BA55C" },
+                    { name: "Verde Menta", hex: "#A3D9A5" },
+                    { name: "Azul Agua", hex: "#4ABDAC" },
+                    { name: "Blanco", hex: "#FFFFFF" },
+                    { name: "Gris Claro", hex: "#EAEAEA" },
+                ]
+            },
+            {
+                title: "💧 2. Paleta Agua & Pureza",
+                description: "Enfocada en hidratación, calma y limpieza (muy Nikken style).",
+                emotion: "Limpieza y Calma",
+                colors: [
+                    { name: "Azul Claro", hex: "#5BC0EB" },
+                    { name: "Azul Profundo", hex: "#083D77" },
+                    { name: "Verde Agua", hex: "#4FB286" },
+                    { name: "Blanco", hex: "#FFFFFF" },
+                    { name: "Gris Neutro", hex: "#F5F5F5" },
+                ]
+            },
+            {
+                title: "🌸 3. Paleta Bienestar & Armonía",
+                description: "Colores suaves, equilibrados y cálidos que inspiran confianza y cercanía.",
+                emotion: "Cercanía y Cuidado",
+                colors: [
+                    { name: "Rosa Suave", hex: "#F6BDC0" },
+                    { name: "Verde Salvia", hex: "#9DB5B2" },
+                    { name: "Arena Clara", hex: "#F4E1D2" },
+                    { name: "Blanco", hex: "#FFFFFF" },
+                    { name: "Marrón Tierra", hex: "#7A5C58" },
+                ]
+            },
+            {
+                title: "☀️ 4. Paleta Energía & Vitalidad",
+                description: "Ideal si la marca quiere transmitir dinamismo, optimismo y motivación.",
+                emotion: "Optimismo y Motivación",
+                colors: [
+                    { name: "Amarillo Sol", hex: "#FFD23F" },
+                    { name: "Naranja Vital", hex: "#FF914D" },
+                    { name: "Verde Brillante", hex: "#00A676" },
+                    { name: "Azul Cielo", hex: "#3C91E6" },
+                    { name: "Blanco", hex: "#FFFFFF" },
+                ]
+            },
+            {
+                title: "🌿 5. Paleta Minimalista & Elegante",
+                description: "Para un estilo más premium, limpio y sofisticado.",
+                emotion: "Profesionalidad y Exclusividad",
+                colors: [
+                    { name: "Verde Oscuro", hex: "#014D40" },
+                    { name: "Verde Oliva", hex: "#6B8E23" },
+                    { name: "Beige", hex: "#F5F0E1" },
+                    { name: "Gris Piedra", hex: "#A9A9A9" },
+                    { name: "Blanco", hex: "#FFFFFF" },
+                ]
+            },
+        ];
+
+        /**
+         * Genera el HTML para una sola tarjeta de paleta.
+         * @param {Object} palette - Objeto con los datos de la paleta.
+         * @returns {string} HTML de la tarjeta.
+         */
+        function createPaletteCard(palette) {
+            let colorsHtml = palette.colors.map(color => {
+                // Determina el color del texto para asegurar el contraste
+                const textColor = (color.hex === "#FFFFFF" || color.hex === "#F5F5F5" || color.hex === "#F4E1D2" || color.hex === "#F5F0E1" || color.hex === "#EAEAEA") ? 'text-gray-800' : 'text-white';
+                
+                // Fondo de cuadrícula para el blanco y colores muy claros
+                const bgPattern = (color.hex === "#FFFFFF" || color.hex === "#F5F5F5" || color.hex === "#F4E1D2" || color.hex === "#F5F0E1" || color.hex === "#EAEAEA") 
+                    ? 'bg-white bg-grid-light-400' 
+                    : '';
+                
+                return `
+                    <div class="p-3 sm:p-4 rounded-lg shadow-inner flex flex-col justify-end transition duration-300 hover:scale-[1.02]" 
+                         style="background-color: ${color.hex}; min-height: 100px;">
+                        <span class="text-xs font-bold ${textColor} drop-shadow-md" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.4);">
+                            ${color.name}
+                        </span>
+                        <span class="text-lg font-mono font-semibold ${textColor} drop-shadow-md mt-1" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.4);">
+                            ${color.hex}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <div class="bg-white rounded-xl shadow-2xl overflow-hidden transform transition-all duration-300 hover:shadow-3xl border border-gray-200">
+                    
+                    <!-- Contenido Principal de la Tarjeta -->
+                    <div class="p-6">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-2">${palette.title}</h2>
+                        <p class="text-sm text-gray-500 mb-4">${palette.description}</p>
+                        
+                        <!-- Emoción Clave -->
+                        <div class="mb-4 p-3 bg-indigo-50 rounded-lg border-l-4 border-indigo-400">
+                            <p class="text-xs uppercase font-semibold text-indigo-700">📌 Transmite</p>
+                            <p class="text-lg font-extrabold text-indigo-900">${palette.emotion}</p>
+                        </div>
+                        
+                        <h3 class="text-lg font-semibold text-gray-700 mb-3">Colores:</h3>
+
+                        <!-- Contenedor de Swatches -->
+                        <div class="space-y-3">
+                            ${colorsHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Función para renderizar todas las tarjetas en el DOM
+        function renderPalettes() {
+            const gridContainer = document.getElementById('palette-grid');
+            if (gridContainer) {
+                const htmlContent = palettes.map(createPaletteCard).join('');
+                gridContainer.innerHTML = htmlContent;
+            }
+        }
+
+        // Llamar a la función al cargar la ventana
+        window.onload = renderPalettes;
+        
+        // Estilo de patrón de cuadrícula para colores claros (no nativo de Tailwind)
+        const style = document.createElement('style');
+        style.textContent = `
+            .bg-grid-light-400 {
+                background-image: linear-gradient(0deg, #f0f0f0 1px, transparent 1px),
+                                  linear-gradient(90deg, #f0f0f0 1px, transparent 1px);
+                background-size: 20px 20px;
+            }
+        `;
+        document.head.appendChild(style);
+
+    </script>
+</body>
+</html>
