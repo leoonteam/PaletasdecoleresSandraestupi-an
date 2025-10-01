@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paletas de Colores Inspiracionales</title>
+    <title>Paletas de Color & Mockup de Instagram</title>
     <!-- Carga de Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Configuración de Tailwind para usar la fuente Inter -->
@@ -14,50 +14,113 @@
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                     },
-                }
+                    colors: {
+                        // Paletas combinadas para que Tailwind reconozca los colores si es necesario
+                        'hoja': '#3BA55C',
+                        'agua': '#4ABDAC',
+                        'profundo': '#083D77',
+                        'rosa-suave': '#F6BDC0',
+                        'marron-tierra': '#7A5C58',
+                        'naranja-vital': '#FF914D',
+                        'verde-oscuro': '#014D40',
+                    }
+                },
             }
         }
     </script>
     <style>
         /* Fuente Inter */
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        /* Estilo de patrón de cuadrícula para colores claros */
+        .bg-grid-light-400 {
+            background-image: linear-gradient(0deg, #f0f0f0 1px, transparent 1px),
+                              linear-gradient(90deg, #f0f0f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Estilos personalizados para ocultar la barra de desplazamiento en el carrusel de historias */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        /* Garantiza que los iconos SVG inyectados se escalen correctamente */
+        .highlight-icon svg {
+            width: 28px;
+            height: 28px;
+        }
     </style>
 </head>
 <body class="bg-gray-100 font-sans p-4 sm:p-8">
 
     <div class="max-w-7xl mx-auto">
-        <!-- Encabezado Principal -->
-        <header class="text-center mb-10 sm:mb-16">
-            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-3">Paletas de Color Esenciales</h1>
-            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Cinco combinaciones que transmiten emociones específicas para el bienestar, la energía y la elegancia.</p>
-        </header>
-
-        <!-- Contenedor de Paletas (Grid Responsive) -->
-        <main id="palette-grid" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            <!-- Las tarjetas de paleta se insertarán aquí por JavaScript -->
-        </main>
         
+        <!-- ============================================== -->
+        <!-- SECCIÓN 1: PALETAS DE COLOR (GRID) -->
+        <!-- ============================================== -->
+        <section class="mb-16">
+            <header class="text-center mb-10 sm:mb-16">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-3">🎨 Paletas de Color Esenciales</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Cinco combinaciones que transmiten emociones específicas para el bienestar, la energía y la elegancia.</p>
+            </header>
+
+            <!-- Contenedor de Paletas (Grid Responsive) -->
+            <main id="palette-grid" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                <!-- Las tarjetas de paleta se insertarán aquí por JavaScript -->
+            </main>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- SECCIÓN 2: MOCKUP DE INSTAGRAM (DINÁMICO) -->
+        <!-- ============================================== -->
+        <section class="mt-16 pt-8 border-t-4 border-gray-300">
+            <header class="text-center mb-10">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-2">📱 Previsualización de Perfil (Mockup)</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Mira cómo se vería tu perfil al aplicar las paletas de color en tiempo real.</p>
+            </header>
+            
+            <!-- Contenedor principal donde se inyectará el perfil -->
+            <div id="app" class="min-h-full flex items-start justify-center p-0">
+                <div class="text-center mt-16 text-gray-500">Cargando perfil...</div>
+            </div>
+        </section>
+
+
         <!-- Pie de página con explicación de la emoción -->
         <footer class="mt-16 text-center text-gray-500 text-sm">
-            <p class="font-semibold text-gray-700 mb-2">Nota:</p>
-            <p class="max-w-4xl mx-auto">Cada paleta ha sido diseñada para evocar un estado emocional distintivo y es ideal para diferentes enfoques de marca, desde el bienestar integral hasta la profesionalidad exclusiva.</p>
+            <p class="font-semibold text-gray-700 mb-2">Nota de Diseño:</p>
+            <p class="max-w-4xl mx-auto">La sección de Paletas muestra los 5 colores detallados. La sección de Mockup de Perfil utiliza el color Principal, el Secundario y el de Texto de la misma paleta para simular la adaptación de la marca.</p>
         </footer>
+
     </div>
 
     <script>
-        // Definición de las 5 paletas de color con sus nombres, códigos y emociones
-        const palettes = [
+        // --- DATA DE LA APLICACIÓN (FUENTE ÚNICA) ---
+
+        // Definición de las 5 paletas de color con propiedades extendidas para ambos módulos
+        const allPalettes = [
             {
                 title: "🌱 1. Paleta Natural & Fresca",
                 description: "Transmite pureza, naturaleza y frescura. Ideal para bienestar integral.",
                 emotion: "Confianza y Naturaleza",
+                // Lista completa de 5 colores para la vista de cuadrícula
                 colors: [
                     { name: "Verde Hoja", hex: "#3BA55C" },
                     { name: "Verde Menta", hex: "#A3D9A5" },
                     { name: "Azul Agua", hex: "#4ABDAC" },
                     { name: "Blanco", hex: "#FFFFFF" },
                     { name: "Gris Claro", hex: "#EAEAEA" },
-                ]
+                ],
+                // Propiedades específicas para el mockup dinámico (IG)
+                name: "Natural & Fresca",
+                theme: "confianza y naturaleza",
+                primary: '#3BA55C', // Verde Hoja (Borde, Botón, Título IG)
+                secondary: '#4ABDAC', // Azul Agua (Fondo de info IG)
+                text: '#014D40', // Verde Oscuro (Texto y Iconos IG)
+                icon: '🌿', // Emoji para el botón de paleta
             },
             {
                 title: "💧 2. Paleta Agua & Pureza",
@@ -69,7 +132,13 @@
                     { name: "Verde Agua", hex: "#4FB286" },
                     { name: "Blanco", hex: "#FFFFFF" },
                     { name: "Gris Neutro", hex: "#F5F5F5" },
-                ]
+                ],
+                name: "Agua & Pureza",
+                theme: "limpieza y calma",
+                primary: '#083D77', // Azul Profundo
+                secondary: '#5BC0EB', // Azul Claro
+                text: '#083D77',
+                icon: '💧',
             },
             {
                 title: "🌸 3. Paleta Bienestar & Armonía",
@@ -81,7 +150,13 @@
                     { name: "Arena Clara", hex: "#F4E1D2" },
                     { name: "Blanco", hex: "#FFFFFF" },
                     { name: "Marrón Tierra", hex: "#7A5C58" },
-                ]
+                ],
+                name: "Bienestar & Armonía",
+                theme: "cercanía y cuidado",
+                primary: '#7A5C58', // Marrón Tierra
+                secondary: '#F6BDC0', // Rosa Suave
+                text: '#7A5C58',
+                icon: '❤️',
             },
             {
                 title: "☀️ 4. Paleta Energía & Vitalidad",
@@ -93,7 +168,13 @@
                     { name: "Verde Brillante", hex: "#00A676" },
                     { name: "Azul Cielo", hex: "#3C91E6" },
                     { name: "Blanco", hex: "#FFFFFF" },
-                ]
+                ],
+                name: "Energía & Vitalidad",
+                theme: "optimismo y motivación",
+                primary: '#FF914D', // Naranja Vital
+                secondary: '#00A676', // Verde Brillante
+                text: '#FF914D',
+                icon: '☀️',
             },
             {
                 title: "🌿 5. Paleta Minimalista & Elegante",
@@ -105,9 +186,17 @@
                     { name: "Beige", hex: "#F5F0E1" },
                     { name: "Gris Piedra", hex: "#A9A9A9" },
                     { name: "Blanco", hex: "#FFFFFF" },
-                ]
+                ],
+                name: "Minimalista & Elegante",
+                theme: "profesionalidad y exclusividad",
+                primary: '#014D40', // Verde Oscuro
+                secondary: '#6B8E23', // Verde Oliva
+                text: '#014D40',
+                icon: '⭐',
             },
         ];
+
+        // --- LÓGICA DEL GRID DE PALETAS (SECCIÓN 1) ---
 
         /**
          * Genera el HTML para una sola tarjeta de paleta.
@@ -117,16 +206,17 @@
         function createPaletteCard(palette) {
             let colorsHtml = palette.colors.map(color => {
                 // Determina el color del texto para asegurar el contraste
-                const textColor = (color.hex === "#FFFFFF" || color.hex === "#F5F5F5" || color.hex === "#F4E1D2" || color.hex === "#F5F0E1" || color.hex === "#EAEAEA") ? 'text-gray-800' : 'text-white';
+                const lightColors = ["#FFFFFF", "#F5F5F5", "#F4E1D2", "#F5F0E1", "#EAEAEA"];
+                const textColor = lightColors.includes(color.hex) ? 'text-gray-800' : 'text-white';
                 
-                // Fondo de cuadrícula para el blanco y colores muy claros
-                const bgPattern = (color.hex === "#FFFFFF" || color.hex === "#F5F5F5" || color.hex === "#F4E1D2" || color.hex === "#F5F0E1" || color.hex === "#EAEAEA") 
-                    ? 'bg-white bg-grid-light-400' 
-                    : '';
+                // Fondo de cuadrícula para colores muy claros
+                const bgPattern = lightColors.includes(color.hex) ? 'bg-white bg-grid-light-400' : '';
                 
                 return `
-                    <div class="p-3 sm:p-4 rounded-lg shadow-inner flex flex-col justify-end transition duration-300 hover:scale-[1.02]" 
-                         style="background-color: ${color.hex}; min-height: 100px;">
+                    <div class="p-3 sm:p-4 rounded-lg shadow-inner flex flex-col justify-end transition duration-300 hover:scale-[1.02] cursor-pointer" 
+                         style="background-color: ${color.hex}; min-height: 100px;" 
+                         title="Haga clic para copiar ${color.hex}"
+                         onclick="copyToClipboard('${color.hex}')">
                         <span class="text-xs font-bold ${textColor} drop-shadow-md" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.4);">
                             ${color.name}
                         </span>
@@ -146,9 +236,9 @@
                         <p class="text-sm text-gray-500 mb-4">${palette.description}</p>
                         
                         <!-- Emoción Clave -->
-                        <div class="mb-4 p-3 bg-indigo-50 rounded-lg border-l-4 border-indigo-400">
-                            <p class="text-xs uppercase font-semibold text-indigo-700">📌 Transmite</p>
-                            <p class="text-lg font-extrabold text-indigo-900">${palette.emotion}</p>
+                        <div class="mb-4 p-3 rounded-lg border-l-4" style="background-color: ${palette.secondary}20; border-color: ${palette.primary};">
+                            <p class="text-xs uppercase font-semibold" style="color: ${palette.primary};">📌 Transmite</p>
+                            <p class="text-lg font-extrabold" style="color: ${palette.text};">${palette.emotion}</p>
                         </div>
                         
                         <h3 class="text-lg font-semibold text-gray-700 mb-3">Colores:</h3>
@@ -166,158 +256,55 @@
         function renderPalettes() {
             const gridContainer = document.getElementById('palette-grid');
             if (gridContainer) {
-                const htmlContent = palettes.map(createPaletteCard).join('');
+                const htmlContent = allPalettes.map(createPaletteCard).join('');
                 gridContainer.innerHTML = htmlContent;
             }
         }
 
-        // Llamar a la función al cargar la ventana
-        window.onload = renderPalettes;
-        
-        // Estilo de patrón de cuadrícula para colores claros (no nativo de Tailwind)
-        const style = document.createElement('style');
-        style.textContent = `
-            .bg-grid-light-400 {
-                background-image: linear-gradient(0deg, #f0f0f0 1px, transparent 1px),
-                                  linear-gradient(90deg, #f0f0f0 1px, transparent 1px);
-                background-size: 20px 20px;
+        // Función para copiar el código hexadecimal al portapapeles
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                // Mostrar un mensaje temporal de éxito
+                showTemporaryMessage(`Copiado: ${text}`, 'bg-green-500');
+            } catch (err) {
+                showTemporaryMessage('Error al copiar. Intente manualmente.', 'bg-red-500');
             }
-        `;
-        document.head.appendChild(style);
-
-    </script>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil de Usuario Dinámico</title>
-    <!-- Carga de Tailwind CSS para el diseño -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fuente Inter (opcional, pero recomendado) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <style>
-        /* Estilo para usar la fuente Inter */
-        body {
-            font-family: 'Inter', sans-serif;
+            document.body.removeChild(textarea);
         }
-        /* Estilos personalizados para ocultar la barra de desplazamiento en el carrusel de historias */
-        .scrollbar-hide::-webkit-scrollbar {
-            display: none;
-        }
-        .scrollbar-hide {
-            -ms-overflow-style: none; /* IE and Edge */
-            scrollbar-width: none; /* Firefox */
-        }
-        /* Garantiza que los iconos SVG inyectados se escalen correctamente */
-        .highlight-icon svg {
-            width: 28px;
-            height: 28px;
-            /* La sombra se maneja dinámicamente en JS usando SVG filter */
-        }
-    </style>
-</head>
-<body class="bg-gray-100 dark:bg-gray-800 transition-colors duration-500">
 
-    <!-- Contenedor principal donde se inyectará el perfil -->
-    <div id="app" class="min-h-screen flex items-start justify-center p-4">
-        <!-- El contenido se genera aquí mediante JavaScript -->
-        <div class="text-center mt-16 text-gray-500">Cargando perfil...</div>
-    </div>
+        // Función para mostrar un mensaje temporal (reemplazo de alert())
+        function showTemporaryMessage(message, bgColor) {
+            const msgBox = document.createElement('div');
+            msgBox.textContent = message;
+            msgBox.className = `fixed bottom-5 left-1/2 transform -translate-x-1/2 ${bgColor} text-white px-4 py-2 rounded-lg shadow-xl font-bold transition-opacity duration-300 z-50`;
+            document.body.appendChild(msgBox);
+            
+            setTimeout(() => {
+                msgBox.style.opacity = '0';
+                setTimeout(() => msgBox.remove(), 300);
+            }, 2000);
+        }
 
-    <script>
-        // --- DATA Y LÓGICA DE LA APLICACIÓN ---
+        // --- LÓGICA DEL MOCKUP DE INSTAGRAM (SECCIÓN 2) ---
 
         // Código SVG de los iconos de Lucide (tamaño 28px)
         const SVG_ICONS = {
-            // Team (Users)
             Users: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-            // Servicios (Briefcase)
             Briefcase: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase"><rect width="20" height="14" x="2" y="6" rx="2"/><path d="M6 10h12"/><path d="M9 20V10M15 20V10"/></svg>`,
-            // Testimonios (MessageSquare)
             MessageSquare: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
-            // Tips (Zap)
             Zap: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`
         };
 
-        // Definición de las 5 paletas de color
-        const PALETTES = [
-            {
-                name: "Natural & Fresca",
-                theme: "confianza y naturaleza",
-                primary: '#3BA55C', // Verde hoja
-                secondary: '#4ABDAC', // Azul agua
-                text: '#014D40', // Verde oscuro
-                icon: '🌿', // Emoji para el botón de paleta
-                colors: [
-                    { id: 1, name: "Verde Hoja", hex: "#3BA55C" },
-                    { id: 2, name: "Verde Menta", hex: "#A3D9A5" },
-                    { id: 3, name: "Azul Agua", hex: "#4ABDAC" },
-                ]
-            },
-            {
-                name: "Agua & Pureza",
-                theme: "limpieza y calma",
-                primary: '#083D77', // Azul profundo
-                secondary: '#5BC0EB', // Azul claro
-                text: '#083D77',
-                icon: '💧',
-                colors: [
-                    { id: 1, name: "Azul Claro", hex: "#5BC0EB" },
-                    { id: 2, name: "Azul Profundo", hex: "#083D77" },
-                    { id: 3, name: "Verde Agua", hex: "#4FB286" },
-                ]
-            },
-            {
-                name: "Bienestar & Armonía",
-                theme: "cercanía y cuidado",
-                primary: '#7A5C58', // Marrón tierra
-                secondary: '#F6BDC0', // Rosa suave
-                text: '#7A5C58',
-                icon: '❤️',
-                colors: [
-                    { id: 1, name: "Rosa Suave", hex: "#F6BDC0" },
-                    { id: 2, name: "Verde Salvia", hex: "#9DB5B2" },
-                    { id: 3, name: "Arena Clara", hex: "#F4E1D2" },
-                ]
-            },
-            {
-                name: "Energía & Vitalidad",
-                theme: "optimismo y motivación",
-                primary: '#FF914D', // Naranja vital
-                secondary: '#00A676', // Verde brillante
-                text: '#FF914D',
-                icon: '☀️',
-                colors: [
-                    { id: 1, name: "Amarillo Sol", hex: "#FFD23F" },
-                    { id: 2, name: "Naranja Vital", hex: "#FF914D" },
-                    { id: 3, name: "Azul Cielo", hex: "#3C91E6" },
-                ]
-            },
-            {
-                name: "Minimalista & Elegante",
-                theme: "profesionalidad y exclusividad",
-                primary: '#014D40', // Verde Oscuro
-                secondary: '#6B8E23', // Verde Oliva
-                text: '#014D40',
-                icon: '⭐',
-                colors: [
-                    { id: 1, name: "Verde Oscuro", hex: "#014D40" },
-                    { id: 2, name: "Verde Oliva", hex: "#6B8E23" },
-                    { id: 3, name: "Gris Piedra", hex: "#A9A9A9" },
-                ]
-            }
-        ];
-
-        // Datos ficticios para las historias destacadas (usando la clave de SVG)
         const HIGHLIGHT_STORIES = [
-            { title: "Team", iconKey: 'Users' },         
-            { title: "Servicios", iconKey: 'Briefcase' }, 
-            { title: "Testimonios", iconKey: 'MessageSquare' }, 
-            { title: "Tips", iconKey: 'Zap' },           
+            { title: "Team", iconKey: 'Users' },      
+            { title: "Servicios", iconKey: 'Briefcase' },
+            { title: "Testimonios", iconKey: 'MessageSquare' },
+            { title: "Tips", iconKey: 'Zap' },
         ];
 
         // Estado de la aplicación
@@ -332,21 +319,16 @@
             const g = parseInt(cleanHex.substring(2, 4), 16);
             const b = parseInt(cleanHex.substring(4, 6), 16);
             const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-            return luminance < 0.55; 
+            return luminance < 0.55;
         }
-
-        // --- FUNCIONES DE RENDERIZADO Y LÓGICA DE UI ---
 
         // Renderiza el componente de la Historia Destacada
         function renderHighlightCircle(story, index, currentPalette) {
+            // Usa el módulo (resto) para ciclar entre los 5 colores disponibles en la paleta
             const colorData = currentPalette.colors[index % currentPalette.colors.length];
             
-            // 1. Determinar el color del icono
-            const highlightColors = HIGHLIGHT_STORIES.map((_, idx) => 
-                currentPalette.colors[idx % currentPalette.colors.length]
-            );
-            const shouldBeWhite = highlightColors.some(color => isDark(color.hex));
-            const iconColor = shouldBeWhite ? '#FFFFFF' : currentPalette.text;
+            // 1. Determinar el color del icono (blanco si el fondo es oscuro, o color de texto si el fondo es claro)
+            const iconColor = isDark(colorData.hex) ? '#FFFFFF' : currentPalette.text;
 
             // 2. Obtener y preparar el SVG
             let svgContent = SVG_ICONS[story.iconKey];
@@ -383,9 +365,9 @@
             `;
         }
 
-        // Función principal para renderizar toda la aplicación
+        // Función principal para renderizar el mockup de Instagram
         function renderApp() {
-            const currentPalette = PALETTES[paletteIndex];
+            const currentPalette = allPalettes[paletteIndex];
 
             // Generar el HTML para las historias destacadas
             const highlightsHTML = HIGHLIGHT_STORIES.map((story, index) => 
@@ -395,10 +377,14 @@
             // Generar el HTML para el grid de publicaciones
             let postsHTML = '';
             for (let i = 1; i <= 6; i++) {
+                // Usamos el color secundario para el mockup de posts, con un degradado sutil
+                const primaryHex = currentPalette.primary.substring(1);
+                const secondaryHex = currentPalette.secondary.substring(1);
+                
                 postsHTML += `
                     <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden shadow-sm transition duration-300 hover:opacity-80">
                         <img 
-                            src="https://placehold.co/300x300/${currentPalette.primary.substring(1)}/ffffff?text=Post+${i}" 
+                            src="https://placehold.co/300x300/${primaryHex}/${secondaryHex}?text=Post+${i}" 
                             alt="Publicación ${i}" 
                             class="w-full h-full object-cover"
                             onerror="this.onerror=null; this.src='https://placehold.co/300x300/CCCCCC/000000?text=Post';" 
@@ -407,11 +393,10 @@
                 `;
             }
 
-
-            // Renderizar la estructura principal
+            // Renderizar la estructura principal del perfil
             appContainer.innerHTML = `
                 <div 
-                    class="w-full max-w-xl bg-white rounded-2xl shadow-2xl p-6 sm:p-8 border border-gray-200 transform transition-all duration-500 mt-8 sm:mt-12"
+                    class="w-full max-w-xl bg-white rounded-2xl shadow-2xl p-6 sm:p-8 border border-gray-200 transform transition-all duration-500"
                     style="color: ${currentPalette.text};"
                 >
                     
@@ -426,7 +411,7 @@
                             <!-- Contenido interior (Foto de perfil) -->
                             <div class="w-full h-full rounded-full bg-gray-200 border-2 border-white overflow-hidden flex items-center justify-center">
                                 <img 
-                                    src="https://placehold.co/128x128/9CA3AF/FFFFFF?text=Logo" 
+                                    src="https://placehold.co/128x128/${currentPalette.primary.substring(1)}/FFFFFF?text=Logo" 
                                     alt="Foto de Perfil" 
                                     class="w-full h-full object-cover"
                                     onerror="this.onerror=null; this.src='https://placehold.co/128x128/9CA3AF/FFFFFF?text=Logo';" 
@@ -468,7 +453,8 @@
                             </div>
                             <button
                                 id="nextPaletteButton"
-                                class="flex items-center space-x-2 px-4 py-2 bg-gray-800 text-white rounded-full font-semibold text-sm shadow-lg hover:bg-gray-700 transition duration-300 transform hover:scale-[1.05] focus:outline-none focus:ring-4 focus:ring-gray-300"
+                                class="flex items-center space-x-2 px-4 py-2 text-white rounded-full font-semibold text-sm shadow-lg transition duration-300 transform hover:scale-[1.05] focus:outline-none focus:ring-4"
+                                style="background-color: ${currentPalette.primary}; color: ${isDark(currentPalette.primary) ? '#FFFFFF' : '#000000'}; border-color: ${currentPalette.primary};"
                             >
                                 <span class="animate-pulse">${currentPalette.icon}</span>
                                 <span>Siguiente Paleta</span>
@@ -504,13 +490,18 @@
 
         // Lógica para cambiar a la siguiente paleta
         function nextPalette() {
-            paletteIndex = (paletteIndex + 1) % PALETTES.length;
+            paletteIndex = (paletteIndex + 1) % allPalettes.length;
             renderApp();
         }
 
-        // Iniciar la aplicación al cargar la página
-        window.onload = renderApp;
+        // Función de inicio que llama a ambas secciones
+        function initializeApp() {
+            renderPalettes();
+            renderApp(); // Esto también configura el listener para el botón
+        }
+
+        // Llamar a la función de inicio al cargar la ventana
+        window.onload = initializeApp;
     </script>
 </body>
 </html>
-
